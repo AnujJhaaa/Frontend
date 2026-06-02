@@ -1,0 +1,33 @@
+/* Advanced Responsiveness (Section 5) */
+@media (max-width: 768px) {
+  .page-wrapper {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  .main-container {
+    padding: 24px;
+    gap: 22px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  /* Inline Layout Break to Stacked Structure */
+  .input-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .todo-input {
+    width: 100%;
+  }
+
+  .add-button {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+  }
+}

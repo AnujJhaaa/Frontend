@@ -1,0 +1,112 @@
+/* Todo List UI Design & Interactive Enhancements (Section 3 & 4) */
+.todo-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Custom Scrollbar Styling */
+.todo-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+.todo-list-container::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* Individual Task Card Layout */
+.todo-item {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+  border: 1px solid #f1f5f9;
+  transition: var(--transition-smooth);
+  animation: itemEntry 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  border-color: #e2e8f0;
+}
+
+.check-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  color: #cbd5e1;
+  transition: var(--transition-smooth);
+}
+
+.check-button:hover {
+  color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.check-icon-active {
+  color: #10b981;
+}
+
+.todo-text {
+  flex: 1;
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 500;
+  word-break: break-word;
+  transition: var(--transition-smooth);
+}
+
+/* Completed Task Styling (Section 4 Component) */
+.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+.delete-button {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.delete-button:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 32px 0;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* Smooth Dynamic Drop Entry Animation */
+@keyframes itemEntry {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
